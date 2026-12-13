@@ -200,6 +200,13 @@ function requireSupabase() {
   return supabase;
 }
 
+function buildAppUrl(routePath: string): string {
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const normalizedRoute = routePath.replace(/^\/+/, '');
+  return `${window.location.origin}${normalizedBase}${normalizedRoute}`;
+}
+
 export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [loading, setLoading] = useState<boolean>(true);
   const [sessionError, setSessionError] = useState<string | null>(null);
@@ -698,7 +705,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
         email: payload.email.trim(),
         password: payload.password,
         options: {
-          emailRedirectTo: `${window.location.origin}/login`,
+          emailRedirectTo: buildAppUrl('login'),
           data: {
             full_name: payload.fullName.trim(),
             phone: payload.phone.trim(),
@@ -803,7 +810,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
       type: 'signup',
       email: trimmed,
       options: {
-        emailRedirectTo: `${window.location.origin}/login`,
+        emailRedirectTo: buildAppUrl('login'),
       },
     });
     if (error) throw error;
@@ -822,7 +829,7 @@ export const AppDataProvider: React.FC<{ children: React.ReactNode }> = ({ child
   const requestPasswordReset = useCallback(async (email: string) => {
     const sb = requireSupabase();
     const { error } = await sb.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/reset-password`,
+      redirectTo: buildAppUrl('reset-password'),
     });
     if (error) throw error;
   }, []);
