@@ -1,0 +1,12 @@
+-- ============================================================================
+-- ShareAPlate Sample Demo Seed Data
+-- Fictional demonstration records only — not real organizations or live food.
+-- Prerequisites: Create auth users in Supabase Auth first, or replace the
+-- UUIDs below with actual auth.users UUIDs from your Supabase project.
+-- Note: Coordinates are intentionally omitted (NULL) to avoid fabricating
+-- real-world coordinates; users can set coordinates via map or geolocation.
+-- ============================================================================
+
+-- Example SQL template to provision an Admin user (run in Supabase SQL Editor
+-- after creating the admin user in Authentication -> Users):
+-- UPDATE public.profiles SET role = 'ADMIN' WHERE email = 'admin@shareaplate.example';

@@ -1,0 +1,15 @@
+node_modules
+dist
+dist-ssr
+coverage
+.vercel
+*.local
+.env
+.env.local
+.env.*
+!.env.example
+*.tsbuildinfo
+*.log
+*.zip
+.DS_Store
+Thumbs.db
