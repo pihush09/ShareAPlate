@@ -24,7 +24,7 @@ ShareAPlate solves this with deterministic Donor–NGO matching, food safety eli
 - **Role-Based Authentication & Authorization (`DONOR`, `NGO`, `ADMIN`)**:
   - Email/password registration, login, logout, password recovery, email confirmation with **Resend Verification**, and persistent sessions via Supabase Auth.
   - Self-registration supports `DONOR` and `NGO` only; `ADMIN` roles cannot be self-assigned and are provisioned strictly via SQL.
-  - Row Level Security (RLS) restricts private organization contacts, verification documents, and write operations to authorized owners, countertops, or admins.
+  - Row Level Security (RLS) restricts private organization contacts, verification documents, and write operations to authorized owners, counterparties, or admins.
   - Unverified NGOs (`PENDING` or `REJECTED`) are blocked from requesting or accepting donations until verified by an administrator.
 - **Dual-Category Donation Creation & Food Safety Validation**:
   - **Type A — Cooked Surplus Food**: Title, category, servings, optional kg weight, preparation timestamp, safe consumption deadline, storage condition, dietary type, allergen declaration, photo upload, pickup window, and mandatory handling declaration.
